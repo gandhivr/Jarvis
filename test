@@ -1,0 +1,1 @@
+echo 'Node test success' && exit 0

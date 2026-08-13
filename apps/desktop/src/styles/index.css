@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --jarvis-bg: #030712;
+  --jarvis-panel: #0a1628;
+  --jarvis-border: #1e3a5f;
+  --jarvis-cyan: #22d3ee;
+  --jarvis-muted: #64748b;
+}
+
+body {
+  font-family: Rajdhani, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #fff;
+  background-color: var(--jarvis-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, #030712 0%, #0a1628 100%);
+  margin: 0;
+  min-height: 100vh;
+}
+
+.hud-panel {
+  background: rgba(10, 22, 40, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--jarvis-border);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 0 rgba(34, 211, 238, 0.1),
+    0 0 30px rgba(6, 182, 212, 0.08);
+}
+
+.hud-button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--jarvis-cyan);
+  font-family: Orbitron, "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hud-button:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.1);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+}
+
+.hud-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hud-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--jarvis-border);
+  background: rgba(3, 7, 18, 0.6);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.hud-input::placeholder {
+  color: var(--jarvis-muted);
+}
+
+.hud-input:focus {
+  outline: none;
+  border-color: var(--jarvis-cyan);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(34, 211, 238, 0.5), transparent);
+  animation: jarvis-scan 4s linear infinite;
+}
+
+@keyframes jarvis-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.3);
+  border-radius: 9999px;
+}
+
+/* Sci-fi Overlay Layout & Utility Styles */
+.glass-panel {
+  background: rgba(10, 22, 40, 0.65);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 242, 254, 0.15);
+}
+
+.neon-border {
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  box-shadow: inset 0 0 15px rgba(34, 211, 238, 0.08), 0 0 15px rgba(34, 211, 238, 0.08);
+}
+
+.neon-text {
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.6), 0 0 15px rgba(34, 211, 238, 0.3);
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.6)) drop-shadow(0 0 15px rgba(34, 211, 238, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.8)) drop-shadow(0 0 30px rgba(34, 211, 238, 0.5));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(10, 22, 40, 0.5);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.25);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+/* ── DESIGN TOKENS & UTILITIES FOR UPGRADED HUD ── */
+:root {
+  --neon-cyan: #22d3ee;
+  --neon-blue: #3b82f6;
+  --neon-purple: #a855f7;
+  --neon-pink: #ec4899;
+  --glass: rgba(10, 22, 40, 0.65);
+  --glass-border: rgba(34, 211, 238, 0.15);
+  --chart-1: #ef4444; /* Critical risk / red */
+  --chart-5: #10b981; /* Secure / green */
+}
+
+/* Custom scrollbars */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(10, 22, 40, 0.5);
+}
+
+/* Upgraded visual panels */
+.glass-panel-new {
+  background: rgba(10, 22, 40, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+.neon-border-left {
+  border-left: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: -5px 0 20px rgba(34, 211, 238, 0.08);
+}
+
+.neon-border-all {
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  box-shadow: inset 0 0 15px rgba(34, 211, 238, 0.08), 0 0 15px rgba(34, 211, 238, 0.08);
+}
+
+/* Rotations for HUD rings */
+@keyframes ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ring-rotate-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(var(--tx, 10px), var(--ty, -20px)) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.animate-ring-rotate {
+  animation: ring-rotate 20s linear infinite;
+}
+
+.animate-ring-rotate-reverse {
+  animation: ring-rotate-reverse 15s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+

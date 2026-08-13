@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.Python
+
+# Build
+dist/
+target/
+apps/desktop/dist/
+
+# Environment
+.env
+.env.local
+**/.env.local
+*.local
+
+# Data
+*.db
+.api_key
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Tauri
+apps/desktop/src-tauri/gen/
+
+# Logs
+*.log
+logs/
+
+# Models cache
+models/
+
+# Executables
+*.exe
+
+# Secrets & OAuth Keys
+client_secret.json
+*.secret.json

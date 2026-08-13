@@ -1,0 +1,7 @@
+{
+  "name": "coder",
+  "version": "1.0.0",
+  "description": "Universal Coder Agent to generate source code in any language",
+  "entry": "plugin.py",
+  "capabilities": ["write_code", "explain_code"]
+}

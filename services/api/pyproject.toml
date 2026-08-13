@@ -1,0 +1,41 @@
+[project]
+name = "jarvis-api"
+version = "1.0.0"
+description = "JARVIS Core API Service"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "aiosqlite>=0.20.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "httpx>=0.28.0",
+    "openai>=1.57.0",
+    "python-multipart>=0.0.17",
+    "cryptography>=44.0.0",
+    "pillow>=11.0.0",
+    "pytesseract>=0.3.13",
+    "pypdf>=5.1.0",
+    "psutil>=6.1.0",
+    "edge-tts>=7.0.0",
+    "faster-whisper>=1.1.0",
+    "numpy>=2.0.0",
+    "playwright>=1.49.0",
+    "duckduckgo-search>=6.3.0",
+    "apscheduler>=3.10.4",
+    "websockets>=14.0",
+    "python-dotenv>=1.0.1",
+    "pyautogui>=0.9.54",
+    "mss>=9.0.2",
+]
+
+[project.optional-dependencies]
+windows = ["pywin32>=308"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jarvis*"]
+
+[project.scripts]
+jarvis-api = "jarvis.main:run"
